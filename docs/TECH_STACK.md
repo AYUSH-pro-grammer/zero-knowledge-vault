@@ -61,9 +61,16 @@ Two throwaway scripts built the design with invented data in Node.js 26.5 on an 
 
 These times come from a fast computer using Node's built-in Argon2. They do not show that N03 is met.
 
+### Prototype results on 2026-12-30
+
+- **Automated tests:** 27 pass. They compare the password hashing with Node's separate implementation, change every byte of a record, and search everything sent to the stand-in server for secrets.
+- **Do the tests catch mistakes?** Five deliberate faults, such as weaker hashing and a reusable recovery key, each made the tests fail.
+- **Browser run:** create, save, lock, unlock, tamper and recover all worked in one Chromium-based browser. Sign-up and saving were done by keyboard alone. The 10-minute lock was checked by triggering its timer early. The page sent no requests after loading.
+- **Unlock time in that browser:** median 108 ms over 11 runs, slowest 126 ms, on an Apple M4 computer with one saved item.
+
 ### Untested assumptions
-- Argon2id in browser WebAssembly is fast enough on a mid-range laptop or phone. Expect it to be slower than the figure above.
-- Safari, Firefox, Chrome and Edge all run the design.
+- Argon2id in browser WebAssembly is fast enough on a mid-range laptop or phone. Expect it to be slower than the figures above.
+- Safari and Firefox run the design.
 - People will save the recovery key somewhere safe and can type its 56 characters when they need it.
 - React, Fastify and PostgreSQL suit the team's experience.
 

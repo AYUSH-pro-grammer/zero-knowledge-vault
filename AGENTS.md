@@ -17,8 +17,15 @@ Read README.md, AI_CONTEXT.md, docs/PROGRESS.md and the relevant design document
 
 ## Project-specific checks
 
-No application checks exist yet. For the documents, run this from the project root. It finds unfilled bracketed prompts and should print nothing:
+For the code, run these from `web/`. All must pass:
 
 ```sh
-grep -rnE '\[[^] ][^]]+\]([^(]|$)' --include='*.md' --exclude=AGENTS.md .
+npm test
+npm run build
+```
+
+`npm run build` also checks types. For the documents, run this from the project root. It finds unfilled bracketed prompts and should print nothing:
+
+```sh
+grep -rnE '\[[^] ][^]]+\]([^(]|$)' --include='*.md' --exclude=AGENTS.md --exclude-dir=node_modules .
 ```

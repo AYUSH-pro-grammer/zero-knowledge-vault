@@ -2,6 +2,15 @@
 
 Add the newest entry first. Keep planned work separate from completed work.
 
+## 2026-12-30: Build the first browser prototype
+- Completed: encryption code, a stand-in server, and a minimal page for F01, F02, F03, F07 and F09. Saved logins can be listed, shown and copied, which is part of F05.
+- Evidence: 27 automated tests pass, and the whole journey was run in one browser. Details are in [technology choices](TECH_STACK.md).
+- Known gaps: no real server, attempt limits, 12-hour session limit, or account limits. The common-password list is only a short starter list. F04, F06, F08 and search are not built.
+- Still untested: Safari and Firefox, slower devices, a screen reader, and N01 to N05 against a real server.
+- Blocker: D02, D03, D04 and D06 are still proposed. The prototype follows them, so a change means rework.
+- Next action: time the prototype on a phone and a mid-range laptop, and try it in Safari and Firefox.
+- Related decisions: D02, D03, D04 and D07 are now used in code.
+
 ## 2026-12-30: Put the documents on GitHub
 - Completed: all eleven Markdown files committed and pushed to a private GitHub repository. A short requirements summary was added on 2026-12-23.
 - Evidence: commit `bb74b0e`. The commit on GitHub matches the local one.

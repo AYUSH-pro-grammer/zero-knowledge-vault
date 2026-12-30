@@ -13,7 +13,7 @@ Copy a section for each significant decision. Keep previous entries when a decis
 
 ## D02: Encrypt in the browser with a wrapped random vault key
 - Date and owner: 2026-12-23, project owner
-- Status: proposed
+- Status: proposed. Used in the prototype.
 - Context: N01 says the server must never be able to read vault contents.
 - Alternatives: encrypt on the server, which would see the contents. Encrypt items directly with a key made from the master password, which would force re-encryption of everything when the password changes.
 - Choice and reason: a random vault key encrypts items with AES-256-GCM. A key made from the master password encrypts only the vault key. The experiment in [technology choices](TECH_STACK.md) confirmed that the auth key sent to the server cannot open the vault key.
@@ -22,16 +22,16 @@ Copy a section for each significant decision. Keep previous entries when a decis
 
 ## D03: Fix Argon2id settings in the browser code
 - Date and owner: 2026-12-23, project owner
-- Status: proposed
+- Status: proposed. Used in the prototype.
 - Context: a stolen database lets an attacker guess master passwords offline. Researchers also attacked real password managers by having the server send weaker settings.
 - Alternatives: PBKDF2, which is built into browsers but uses little memory. Letting the server choose the settings.
 - Choice and reason: Argon2id with 64 MiB, 3 passes and 4 lanes, the second option recommended by RFC 9106 and above the OWASP minimum. The browser accepts only settings versions it already knows. The server stores a plain SHA-256 hash of the auth key, because each guess already costs the attacker a full Argon2id run.
-- Consequences: each guess is expensive, and so is each unlock. It adds the hash-wasm dependency. Speed in a browser is untested.
+- Consequences: each guess is expensive, and so is each unlock. It adds the hash-wasm dependency. Unlocking took about 108 ms in one browser on a fast computer. Slower devices are untested.
 - Revisit when: Argon2id takes more than 2 seconds on the slowest supported device.
 
 ## D04: Bind every encrypted record to its place
 - Date and owner: 2026-12-23, project owner
-- Status: proposed
+- Status: proposed. Used in the prototype.
 - Context: N02 requires the browser to notice if the server swaps or alters records. Researchers found swapping attacks on real password managers.
 - Alternatives: encryption alone, which detects changed bytes but not swapped records. A separate key for each field, which is stronger but more complex.
 - Choice and reason: authenticate the account ID, item ID, part, revision and format version with every record. Each item's details are encrypted as one unit, so fields cannot be swapped. The experiment refused every altered or misplaced record.
@@ -49,7 +49,7 @@ Copy a section for each significant decision. Keep previous entries when a decis
 
 ## D06: Build a TypeScript web app on Fastify and PostgreSQL
 - Date and owner: 2026-12-23, project owner
-- Status: proposed
+- Status: proposed. The prototype uses the TypeScript and React part. Fastify and PostgreSQL have not been started.
 - Context: students need access from different devices, and details and files must be saved together.
 - Alternatives: a signed desktop app or browser extension, which is harder for the server to tamper with but slower to build and distribute. Express, SQLite and object storage are compared in [technology choices](TECH_STACK.md).
 - Choice and reason: a web app needs no installation, one language covers both sides, and PostgreSQL stores details and files in one transaction.

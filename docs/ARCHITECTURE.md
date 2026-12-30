@@ -1,5 +1,7 @@
 # Architecture and data
 
+This is the design for v1. The prototype in `web/` implements the keys and the browser side. A class in `web/src/vault/server.ts` stands in for the API and database.
+
 ## User journey
 A student wants an ID scan to be safe but reachable → unlocks the vault, picks the file and adds a title → the browser encrypts and uploads it, then shows "Encrypted and saved" → weeks later, on another device, they unlock, search by title and download the original file.
 
@@ -29,6 +31,7 @@ random 256-bit vault key → AES-256-GCM → item details and files
 - Every encryption uses a new random 96-bit IV.
 - Each encrypted record is bound to its account ID, item ID, part (details or file), revision and format version. If the server returns it in a different place, decryption fails. A file's revision is always 1 because files are never edited.
 - Each wrapped copy of the vault key is bound to the account ID, its purpose (master or recovery) and the format version in the same way.
+- The master password is converted to one standard Unicode form (NFKC) first, so the same characters work on every device.
 - Argon2id settings are fixed in the browser code as version 1. The server stores the version number, and the browser refuses any version it does not know, so the server cannot ask for weaker settings.
 
 ## Request path

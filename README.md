@@ -15,7 +15,7 @@ Students keep ID scans, certificates and passwords in email, chat, cloud folders
 5. After changing a document, review it for private information. Run these commands one at a time, with your own commit message. Stop before committing if the staged list differs from what you intended.
 
 ```sh
-git add README.md AI_CONTEXT.md AGENTS.md docs/*.md
+git add README.md AI_CONTEXT.md AGENTS.md .gitignore docs/*.md web
 git status
 git commit -m "Describe what changed"
 git push
@@ -23,4 +23,19 @@ git push
 
 ## Project status
 
-Only the documents are ready. There is no application to install or run, so do not store real passwords or documents with this project. Tested installation and run commands will be added when the first release works.
+There is a small browser prototype in `web/`. You can create a vault, save a login, lock, unlock and recover with a recovery key. The encryption is real, but there is no server yet: a stand-in keeps the encrypted data in memory, so reloading the page erases everything.
+
+**Do not use it for real passwords or documents.** Document storage, editing, deleting, attempt limits and the real server are not built.
+
+## Run the prototype
+
+You need Node.js 24 or later. Run these commands one at a time, then open the address the last one prints.
+
+```sh
+cd web
+npm ci
+npm test
+npm run dev
+```
+
+Open "What the server sees" at the bottom of the page to compare what is stored with what you typed. "Tamper" changes one stored byte, and the page should then refuse to show that item.

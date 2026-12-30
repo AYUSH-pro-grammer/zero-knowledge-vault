@@ -11,8 +11,6 @@
 
 ## Verification
 
-No lint, test or build commands exist yet. Until then:
-
-1. Run the placeholder check in [AGENTS.md](../AGENTS.md).
+1. Run the code and document checks in [AGENTS.md](../AGENTS.md). There is no lint command yet.
 2. Open every document link.
 3. Check that limits and IDs match in the [requirements](REQUIREMENTS.md), [architecture](ARCHITECTURE.md) and [decisions](DECISIONS.md).

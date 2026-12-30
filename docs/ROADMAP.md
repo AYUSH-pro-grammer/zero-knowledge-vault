@@ -10,6 +10,8 @@
 
 Build in this order. Each step ends with something to show.
 
+**Now:** the prototype in `web/` covers the browser side of steps 1 to 4 in part. Still needed for step 1: tests in Safari and Firefox, and timing on a mid-range laptop and a phone. Steps 2 to 4 still need the real server, and step 3 needs search, editing and deleting.
+
 1. **Prove the browser encryption:** run the D03 and D04 checks in all four browsers and time Argon2id on a mid-range laptop and a phone. Stop and revisit D03 if it takes more than 2 seconds.
 2. **Open and close a vault:** F01, F02 and F07.
 3. **Credentials:** F03, F05 and F06.

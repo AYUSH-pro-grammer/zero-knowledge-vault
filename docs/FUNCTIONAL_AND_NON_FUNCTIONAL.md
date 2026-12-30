@@ -2,7 +2,9 @@
 
 **Project:** Privacy-First, Zero-Knowledge Document & Credential Vault
 
-This is a short summary. The [detailed requirements](REQUIREMENTS.md) add user stories, acceptance tests and failure cases. If the two ever differ, the detailed version is correct. Nothing here has been built or measured yet.
+This is a short summary. The [detailed requirements](REQUIREMENTS.md) add user stories, acceptance tests and failure cases. If the two ever differ, the detailed version is correct.
+
+**Status:** a browser prototype without a real server covers F01, F02, F03, F07 and F09, and can list, show and copy saved logins for F05. F04, F06 and F08 are not built. The gaps are in the [progress log](PROGRESS.md). N01 to N05 have not been formally measured.
 
 ## Functional requirements
 
