@@ -4,7 +4,7 @@
 - [ ] Interview at least five students and update the assumptions in the [requirements](REQUIREMENTS.md). Ask how they would store a recovery key.
 - [ ] Agree on users, requirements and release boundaries.
 - [ ] Review data design and technology trade-offs. Accept or change D02, D03, D04 and D06.
-- [ ] Commit all eleven Markdown files and verify the commit.
+- [x] Commit all eleven Markdown files and verify the commit.
 
 ## First release
 

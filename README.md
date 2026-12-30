@@ -12,14 +12,13 @@ Students keep ID scans, certificates and passwords in email, chat, cloud folders
 2. Read the [architecture](docs/ARCHITECTURE.md), the [technology choices](docs/TECH_STACK.md) and the [engineering practices](docs/BEST_PRACTICES.md).
 3. Check the [decisions](docs/DECISIONS.md). Those marked "proposed" still need the project owner's approval.
 4. If you use a coding assistant, give it the [AI context](AI_CONTEXT.md) and [agent instructions](AGENTS.md). Record each session in the [progress log](docs/PROGRESS.md).
-5. In a fresh project folder, review the eleven files for private information. Run these commands one at a time. Stop before committing if the staged list differs from what you intended.
+5. After changing a document, review it for private information. Run these commands one at a time, with your own commit message. Stop before committing if the staged list differs from what you intended.
 
 ```sh
-git init
 git add README.md AI_CONTEXT.md AGENTS.md docs/*.md
 git status
-git commit -m "Document project scope and AI instructions"
-git log -1 --oneline
+git commit -m "Describe what changed"
+git push
 ```
 
 ## Project status

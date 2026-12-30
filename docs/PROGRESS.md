@@ -2,6 +2,14 @@
 
 Add the newest entry first. Keep planned work separate from completed work.
 
+## 2026-12-30: Put the documents on GitHub
+- Completed: all eleven Markdown files committed and pushed to a private GitHub repository. A short requirements summary was added on 2026-12-23.
+- Evidence: commit `bb74b0e`. The commit on GitHub matches the local one.
+- Still untested: everything listed in the entries below.
+- Blocker: D02, D03, D04 and D06 are still proposed. The project owner can accept or change them.
+- Next action: the project owner reviews those four decisions.
+- Related decisions: none changed.
+
 ## 2026-12-23: Add a recovery key to v1
 - Completed: recovery key added as F09, with changes to sign-up, keys, API, data model, threats and roadmap. D07 replaces D05.
 - Evidence: the recovery checks and the NIST source are in [technology choices](TECH_STACK.md). Nothing is committed yet.
